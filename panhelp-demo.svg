@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="ttl dsc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="ttl">Panhelp: show or hide contextual help in the Kirby Panel</title>
+  <desc id="dsc">Illustration of a Panel form. A help field is visible. Clicking the help button hides it and shows a short hint instead, and the fields below move up without leaving a gap. A second click brings the help back.</desc>
+
+  <style>
+    svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .lbl  { font-size: 13px; font-weight: 600; fill: #16171a; }
+    .val  { font-size: 14px; fill: #16171a; }
+    .dim  { fill: #737373; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 12px; }
+    .ic   { fill: none; stroke: #16171a; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Base state = help on, no cursor (also used when motion is reduced) */
+    .onb    { opacity: 1; }
+    .offb   { opacity: 0; }
+    .cur    { opacity: 0; transform: translate(930px, 470px); }
+    .b-bg, .b-q { opacity: 1; }
+    .b-eye  { opacity: 0; }
+    .rip    { opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .btn    { transform-box: fill-box; transform-origin: center; }
+
+    /* 8 s loop: click 1 at 3.6 s (45 %), click 2 at 6.7 s (83.75 %) */
+    .cur    { animation: k-cur   8s cubic-bezier(.45, 0, .25, 1) infinite; }
+    .btn    { animation: k-press 8s ease-in-out infinite; }
+    .rip    { animation: k-rip   8s linear infinite; }
+    .b-bg   { animation: k-on    8s ease-in-out infinite; }
+    .b-q    { animation: k-on    8s ease-in-out infinite; }
+    .b-eye  { animation: k-off   8s ease-in-out infinite; }
+    .onb    { animation: k-onbox  8s ease-in-out infinite; }
+    .offb   { animation: k-offbox 8s ease-in-out infinite; }
+    .below  { animation: k-shift  8s ease-in-out infinite; }
+
+    @keyframes k-cur {
+      0%, 26%  { transform: translate(930px, 470px); opacity: 0; }
+      29%      { transform: translate(930px, 470px); opacity: 1; }
+      42%      { transform: translate(1088px, 98px); opacity: 1; }
+      86%      { transform: translate(1088px, 98px); opacity: 1; }
+      94%      { transform: translate(940px, 430px); opacity: 1; }
+      97%, 100%{ transform: translate(930px, 470px); opacity: 0; }
+    }
+    @keyframes k-press {
+      0%, 43.5% { transform: scale(1); }
+      45%       { transform: scale(.88); }
+      47.5%     { transform: scale(1); }
+      82.5%     { transform: scale(1); }
+      83.75%    { transform: scale(.88); }
+      86%, 100% { transform: scale(1); }
+    }
+    @keyframes k-rip {
+      0%, 44.9%   { opacity: 0;   transform: scale(.4); }
+      45%         { opacity: .3;  transform: scale(.4); }
+      49%         { opacity: 0;   transform: scale(1.7); }
+      83.7%       { opacity: 0;   transform: scale(.4); }
+      83.75%      { opacity: .3;  transform: scale(.4); }
+      87.5%, 100% { opacity: 0;   transform: scale(1.7); }
+    }
+    @keyframes k-on {
+      0%, 44.8%   { opacity: 1; }
+      46%, 83.6%  { opacity: 0; }
+      84.8%, 100% { opacity: 1; }
+    }
+    @keyframes k-off {
+      0%, 44.8%   { opacity: 0; }
+      46%, 83.6%  { opacity: 1; }
+      84.8%, 100% { opacity: 0; }
+    }
+    @keyframes k-onbox {
+      0%, 44.8%   { opacity: 1; transform: translateY(0); }
+      47%, 87.5%  { opacity: 0; transform: translateY(-8px); }
+      90%, 100%   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes k-offbox {
+      0%, 46.5%   { opacity: 0; transform: translateY(8px); }
+      49%, 83.75% { opacity: 1; transform: translateY(0); }
+      85.5%, 100% { opacity: 0; transform: translateY(8px); }
+    }
+    @keyframes k-shift {
+      0%, 46%     { transform: translateY(0); }
+      49.5%, 85%  { transform: translateY(-68px); }
+      88.5%, 100% { transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <!-- Panel canvas -->
+  <rect width="1200" height="600" fill="#efefef"/>
+  <rect x=".5" y=".5" width="1199" height="599" fill="none" stroke="#ccc"/>
+
+  <!-- Side menu (simplified icons) -->
+  <g class="ic" transform="translate(32 44)">
+    <rect x="-8" y="-8" width="6" height="6" rx="1"/><rect x="2" y="-8" width="6" height="6" rx="1"/>
+    <rect x="-8" y="2" width="6" height="6" rx="1"/><rect x="2" y="2" width="6" height="6" rx="1"/>
+  </g>
+  <rect x="10" y="72" width="44" height="40" rx="6" fill="#fff"/>
+  <g class="ic" transform="translate(32 92)"><path d="M-6-8H2L6-4V8H-6Z M2-8V-4H6"/></g>
+  <g class="ic" transform="translate(32 140)">
+    <rect x="-8" y="-7" width="16" height="14" rx="2"/><circle cx="-3" cy="-2" r="1.6"/><path d="M-8 5L-2 0L3 4L6 2L8 4"/>
+  </g>
+  <g class="ic" transform="translate(32 188)"><circle cx="0" cy="-3" r="3.6"/><path d="M-7 8c0-4 3-6 7-6s7 2 7 6"/></g>
+  <g class="ic" transform="translate(32 548)"><circle r="2.8"/><circle r="7.5" stroke-dasharray="3 3.9"/></g>
+
+  <!-- Header -->
+  <text x="104" y="46" font-size="13" class="dim">Site  /  Pages</text>
+  <text x="104" y="106" font-size="30" font-weight="700" fill="#16171a">Contact</text>
+
+  <!-- View buttons: open, settings, status -->
+  <g class="ic" transform="translate(946 88)"><path d="M-3-7H-7V7H7V3 M0 0L7-7 M2-7H7V-2"/></g>
+  <g class="ic" transform="translate(990 88)"><circle r="2.8"/><circle r="7.5" stroke-dasharray="3 3.9"/></g>
+  <g class="ic" transform="translate(1034 88)"><circle r="6.5"/></g>
+
+  <!-- Fields above the help block -->
+  <text class="lbl" x="104" y="152">Title</text>
+  <rect x="104" y="164" width="484" height="40" rx="4" fill="#fff" stroke="#e0e0e0"/>
+  <text class="val" x="118" y="189">Contact us</text>
+
+  <text class="lbl" x="612" y="152">Subtitle</text>
+  <rect x="612" y="164" width="484" height="40" rx="4" fill="#fff" stroke="#e0e0e0"/>
+  <text class="val" x="626" y="189">We would love to hear from you</text>
+
+  <!-- Fields below the help block (they move up when help is hidden) -->
+  <g class="below">
+    <text class="lbl" x="104" y="380">Text</text>
+    <rect x="104" y="392" width="992" height="150" rx="4" fill="#fff" stroke="#e0e0e0"/>
+    <text class="val" x="122" y="424">Write to us at hello@example.com, or drop by the studio on weekdays.</text>
+    <text class="val dim" x="122" y="452">We usually reply within two working days.</text>
+  </g>
+
+  <!-- helpinfo with whenhelp: true -->
+  <g class="onb">
+    <rect x="104" y="232" width="992" height="112" rx="4" fill="#dce8f5"/>
+    <text x="124" y="264" font-size="16" font-weight="700" fill="#16171a">Writing tips</text>
+    <text class="val" x="124" y="292" fill="#2b3a4d">The title appears in the page header and in search results.</text>
+    <text class="val" x="124" y="316" fill="#2b3a4d">Keep it short, and use the subtitle for the details.</text>
+    <rect x="952" y="246" width="128" height="24" rx="12" fill="#fff" stroke="#81a2be"/>
+    <text class="mono" x="1016" y="262" text-anchor="middle" fill="#4271ae">whenhelp: true</text>
+  </g>
+
+  <!-- helpinfo with whenhelp: false -->
+  <g class="offb">
+    <rect x="104" y="232" width="992" height="44" rx="4" fill="#e1e1e1"/>
+    <text class="val" x="124" y="259" fill="#4a4a4a">You can display the help with the button at the top of the page.</text>
+    <rect x="946" y="242" width="134" height="24" rx="12" fill="#fff" stroke="#bdbdbd"/>
+    <text class="mono" x="1013" y="258" text-anchor="middle" fill="#737373">whenhelp: false</text>
+  </g>
+
+  <!-- Help toggle button (default icons: question / hidden) -->
+  <circle class="rip" cx="1078" cy="88" r="20" fill="#4271ae"/>
+  <g class="btn">
+    <rect class="b-bg" x="1060" y="70" width="36" height="36" rx="6" fill="#d9d9d9"/>
+    <g class="ic b-q" transform="translate(1078 88)">
+      <circle r="8"/><path d="M-2.6-2.4a2.7 2.7 0 1 1 3.9 2.4c-.9.5-1.3 1-1.3 2M0 5.4h.01"/>
+    </g>
+    <g class="ic b-eye" transform="translate(1078 88)">
+      <path d="M-8 0q8-9 16 0q-8 9-16 0z"/><circle r="2.4"/><path d="M-7 7L7-7"/>
+    </g>
+  </g>
+
+  <!-- Mouse cursor -->
+  <g class="cur">
+    <path d="M0 0L0 17L4.6 13L7.6 20L10.2 18.9L7.3 12L13 12Z" fill="#16171a" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowMDRjMmMyYS04MWU0LTRhZjQtYTBjYy0xNjE4NTdkODMxYTUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFSH2RSXy6wJ473hoE84xUMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxZjcyMWUxYS00OWVkLTQ1NTEtOTdkZi0zNjA1NmM3MTNkNjdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoM/74+MavUGtn7o1asB4KOQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggN+D5RJctypErF58xm35v0Rh+9ZwJ35PQF1km0T1y7pqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKZuVht7fT6PjXZ7y/Qlt/AAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIP6IJT3GvH/kK2e8PDS9kLSuLLlqFsd8JdO+eYfC72W+ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSCWZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjAwNGMyYzJhLTgxZTQtNGFmNC1hMGNjLTE2MTg1N2Q4MzFhNS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjIwYjBjN2JmLWZmYzUtNDJlYi1hMjE1LWM5ZjEzNzlmMzY0NXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCA34PlEly3KkSsXnzGbfm/RGH71nAnfk9AXWSbRPXLumqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggd46cYCG1v7u5y/ZclzJK4cmg6968dCDsqocB4MMYlWKiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggg9xH/hYSueEtMXy3fEhdo1LNCPHOvmUdmzlE7u+mRmV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQN8BQX6cY3Q5Vavvo5QWWeuy5DFe72hiL4021lT64l08XJ50g8hPyVBDqZUX9Ale97BcZv8ezJ4n02s0bHus7jY=</c2pa:manifest></metadata></svg>
