@@ -1,0 +1,34 @@
+{
+    "name": "serge-oswald/kirby-panhelp",
+    "description": "Show or hide help fields in the Kirby Panel with a single toggle button",
+    "type": "kirby-plugin",
+    "version": "1.0.0",
+    "license": "MIT",
+    "keywords": [
+        "kirby",
+        "kirby-cms",
+        "kirby-plugin",
+        "panel",
+        "help",
+        "info"
+    ],
+    "homepage": "https://github.com/serge-oswald/kirby-panhelp",
+    "authors": [
+        {
+            "name": "Serge Oswald"
+        }
+    ],
+    "support": {
+        "source": "https://github.com/serge-oswald/kirby-panhelp",
+        "issues": "https://github.com/serge-oswald/kirby-panhelp/issues"
+    },
+    "require": {
+        "getkirby/composer-installer": "^1.2"
+    },
+    "extra": {
+        "installer-name": "panhelp",
+        "kirby": {
+            "compatible": "^6.0"
+        }
+    }
+}

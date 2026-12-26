@@ -1,0 +1,11 @@
+/* On masque la cellule de la grille qui contient le champ, pas seulement le champ */
+html[data-phelp="non"] .k-column:has(> [data-whenhelp="true"]),
+html[data-phelp="oui"] .k-column:has(> [data-whenhelp="false"]) {
+  display: none;
+}
+
+/* Filet de sécurité si le champ n'est pas dans une cellule .k-column */
+html[data-phelp="non"] [data-whenhelp="true"],
+html[data-phelp="oui"] [data-whenhelp="false"] {
+  display: none;
+}
