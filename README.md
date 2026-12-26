@@ -2,7 +2,7 @@
 
 Show or hide help fields in the Kirby Panel with a single toggle button.
 
-<!-- Add a short GIF or screenshot here: the toggle button switching help fields on and off -->
+![Panhelp: a toggle button shows or hides the help fields of a Panel form (illustration)](https://raw.githubusercontent.com/serge-oswald/kirby-panhelp/main/.github/panhelp-demo.svg)
 
 ## Why
 
@@ -22,7 +22,7 @@ Panhelp is meant as a complement to the help plugins already available for Kirby
 ### Composer
 
 ```
-composer require sergeoswald/kirby-panhelp
+composer require serge-oswald/kirby-panhelp
 ```
 
 ### Download
@@ -52,13 +52,13 @@ By default, the button shows a question mark and is filled while help is display
 
 ## Options
 
-The toggle button can be customized in `site/config/config.php`, under the `sergeoswald.panhelp` key:
+The toggle button can be customized in `site/config/config.php`, under the `serge-oswald.panhelp` key:
 
 ```php
 <?php
 
 return [
-    'sergeoswald.panhelp' => [
+    'serge-oswald.panhelp' => [
         'iconOn'   => 'question',
         'iconOff'  => 'hidden',
         'themeOn'  => '',
