@@ -2,6 +2,8 @@
 
 Show or hide help fields in the Kirby Panel with a single toggle button.
 
+![Panhelp: a toggle button shows or hides the help fields of a Panel form (illustration)](https://raw.githubusercontent.com/serge-oswald/kirby-panhelp/main/.github/panhelp-demo.svg)
+
 ![Panhelp: a toggle button shows or hides the help fields of a Panel form (illustration)](https://github.com/serge-oswald/kirby-panhelp/blob/main/panhelp-demo.svg)
 
 ## Why
@@ -48,7 +50,7 @@ return [
 
 > **Warning:** this option defines the complete list of buttons for each view type. If you only write `['phelp']`, the default buttons disappear. Compare with the buttons you see in your Panel today and keep the ones you need (for example `versions`).
 
-By default, the button shows a question mark and is filled while help is displayed. While help is hidden, it shows the `hidden` icon and is not filled. Both icons and colors can be changed (see Options below).
+By default, help is hidden the first time a user opens the Panel. The button shows a question mark in both states: it is plain while help is hidden, and filled in the `love` color while help is displayed. Icons and colors can be changed (see Options below).
 
 ## Options
 
@@ -60,8 +62,8 @@ The toggle button can be customized in `site/config/config.php`, under the `serg
 return [
     'serge-oswald.panhelp' => [
         'iconOn'   => 'question',
-        'iconOff'  => 'hidden',
-        'themeOn'  => '',
+        'iconOff'  => 'question',
+        'themeOn'  => 'love',
         'themeOff' => '',
     ],
 ];
@@ -70,8 +72,8 @@ return [
 | Option | Default | Description |
 |---|---|---|
 | `iconOn` | `question` | Icon shown while help is displayed |
-| `iconOff` | `hidden` | Icon shown while help is hidden |
-| `themeOn` | `''` (none) | Color theme of the button while help is displayed |
+| `iconOff` | `question` | Icon shown while help is hidden |
+| `themeOn` | `love` | Color theme of the button while help is displayed |
 | `themeOff` | `''` (none) | Color theme of the button while help is hidden |
 
 Icons can be any name from [Kirby's icon set](https://getkirby.com/docs/reference/panel/icons). Themes are the color themes of Kirby's `k-button` component, for example `love`. An empty string means no color.
