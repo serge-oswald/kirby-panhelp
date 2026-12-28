@@ -2,7 +2,7 @@
 
 Show or hide help fields in the Kirby Panel with a single toggle button.
 
-![Panhelp: a toggle button shows or hides the help fields of a Panel form (illustration)](https://github.com/serge-oswald/kirby-panhelp/blob/0c792cc24d0e614f32369c5f10f739efeef4a0f0/panhelp-demo.svg)
+![Panhelp: a toggle button shows or hides the help fields of a Panel form (illustration)](panhelp-demo.svg)
 
 ## Why
 
